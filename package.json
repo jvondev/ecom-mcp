@@ -1,0 +1,51 @@
+{
+  "name": "ecom-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for product catalogs, SKUs, pricing, and storefront tech stacks across 9 e-commerce platforms via Apify.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "bin": {
+    "ecom-mcp": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx tests/unit.test.ts",
+    "start": "node dist/cli.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ecommerce",
+    "shopify",
+    "woocommerce",
+    "magento",
+    "bigcommerce",
+    "mercadolibre",
+    "apify",
+    "ai-agents"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jvondev/ecom-mcp.git"
+  },
+  "homepage": "https://github.com/jvondev/ecom-mcp#readme",
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  }
+}
