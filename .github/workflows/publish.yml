@@ -1,0 +1,35 @@
+name: Publish MCP & Registry
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch: {}
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+      - run: |
+          if [ -f tsconfig.json ]; then
+            npm ci && npm run build && npm test
+          fi
+      - name: Publish to npm if missing
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          PKG_NAME=$(node -p 'require("./package.json").name')
+          PKG_VER=$(node -p 'require("./package.json").version')
+          if ! npm view "${PKG_NAME}@${PKG_VER}" version >/dev/null 2>&1; then
+            npm publish --provenance --access public
+          fi
+      - name: Publish to Official MCP Registry
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.21/mcp-publisher_linux_amd64.tar.gz" | tar -xz mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

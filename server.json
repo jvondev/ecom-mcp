@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.jvondev/ecom-mcp",
+  "title": "E-Commerce Storefront MCP Hub",
+  "description": "MCP server for product catalogs, SKUs, pricing, and tech stacks across 9 platforms via Apify.",
+  "repository": {
+    "url": "https://github.com/jvondev/ecom-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "ecom-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "APIFY_TOKEN",
+          "description": "Apify API token from Console -> Settings -> Integrations",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

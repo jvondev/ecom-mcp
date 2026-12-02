@@ -1,6 +1,7 @@
 {
   "name": "ecom-mcp",
   "version": "1.0.0",
+  "mcpName": "io.github.jvondev/ecom-mcp",
   "description": "MCP server for product catalogs, SKUs, pricing, and storefront tech stacks across 9 e-commerce platforms via Apify.",
   "type": "module",
   "main": "./dist/index.js",
